@@ -1,0 +1,184 @@
+/* ============================================
+   Quiz App — Stylesheet
+   Author: Layon Iaemori
+   ============================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app { width: 100%; max-width: 540px; }
+
+/* Screens */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* Card */
+.card {
+  background: #16213e;
+  border-radius: 20px;
+  padding: 40px 32px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  color: #eaeaea;
+  text-align: center;
+}
+
+.logo { font-size: 4rem; margin-bottom: 12px; }
+
+h1 { font-size: 2.2rem; color: #e94560; margin-bottom: 8px; }
+h2 { font-size: 1.8rem; color: #e94560; margin-bottom: 8px; }
+
+.subtitle { color: #888; font-size: 0.95rem; margin-bottom: 28px; }
+
+/* Category selector */
+.category-selector {
+  margin-bottom: 24px;
+  text-align: left;
+}
+.category-selector label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 6px;
+}
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid #0f3460;
+  background: #0f3460;
+  color: #eaeaea;
+  font-size: 1rem;
+  outline: none;
+  cursor: pointer;
+}
+select:focus { border-color: #e94560; }
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  margin-top: 10px;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: #e94560; color: #fff; }
+.btn-primary:hover { opacity: 0.88; }
+.hidden { display: none !important; }
+
+/* Quiz header */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: #888;
+}
+#score-live { color: #f1c40f; font-weight: 700; }
+
+/* Progress bar */
+.progress-bar {
+  height: 6px;
+  background: #0f3460;
+  border-radius: 99px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+#progress-fill {
+  height: 100%;
+  background: #e94560;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* Question */
+.question-text {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  min-height: 60px;
+}
+
+/* Options */
+.options { display: grid; gap: 10px; margin-bottom: 20px; }
+
+.option-btn {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  border: 2px solid #0f3460;
+  border-radius: 12px;
+  background: #0f3460;
+  color: #eaeaea;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.option-btn:hover:not(:disabled) { border-color: #e94560; }
+.option-btn .opt-letter {
+  font-weight: 700;
+  background: #1a1a2e;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  color: #888;
+  flex-shrink: 0;
+}
+.option-btn.correct { background: rgba(39,174,96,0.2); border-color: #27ae60; }
+.option-btn.correct .opt-letter { background: #27ae60; color: #fff; }
+.option-btn.wrong   { background: rgba(231,76,60,0.2); border-color: #e74c3c; }
+.option-btn.wrong .opt-letter   { background: #e74c3c; color: #fff; }
+.option-btn:disabled { cursor: default; opacity: 0.85; }
+
+/* Result */
+.result-emoji { font-size: 4rem; margin-bottom: 12px; }
+.result-score {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 24px 0;
+}
+.result-score span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #e94560;
+}
+.result-score span::before {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  font-weight: 400;
+}
+#result-hits::before  { content: 'Acertos'; }
+#result-pct::before   { content: 'Aproveitamento'; }
+
+/* Responsive */
+@media(max-width:420px){
+  .card { padding: 28px 16px; }
+  h1, h2 { font-size: 1.7rem; }
+}

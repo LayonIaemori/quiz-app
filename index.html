@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- START SCREEN -->
+    <div id="screen-start" class="screen active">
+      <div class="card">
+        <div class="logo">🧠</div>
+        <h1>Quiz App</h1>
+        <p class="subtitle">Teste seus conhecimentos em 10 perguntas!</p>
+        <div class="category-selector">
+          <label for="category">Categoria</label>
+          <select id="category">
+            <option value="all">Todas</option>
+            <option value="science">Ciência</option>
+            <option value="geography">Geografia</option>
+            <option value="tech">Tecnologia</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="btn-start">Começar Quiz</button>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="screen-quiz" class="screen">
+      <div class="card">
+        <div class="quiz-header">
+          <span id="question-counter">Pergunta 1/10</span>
+          <span id="score-live">⭐ 0</span>
+        </div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <p id="question-text" class="question-text"></p>
+        <div id="options" class="options"></div>
+        <button class="btn btn-primary hidden" id="btn-next">Próxima →</button>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="screen-result" class="screen">
+      <div class="card">
+        <div id="result-emoji" class="result-emoji"></div>
+        <h2 id="result-title"></h2>
+        <p id="result-subtitle" class="subtitle"></p>
+        <div class="result-score">
+          <span id="result-hits"></span>
+          <span id="result-pct"></span>
+        </div>
+        <button class="btn btn-primary" id="btn-restart">Jogar novamente</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="js/questions.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
