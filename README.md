@@ -85,4 +85,4 @@ Nenhuma instalação necessária — é só abrir no navegador!
 
 ---
 
-<div align="center"><sub>Feito com ❤️ por Layon Iaemori</sub></div>
+<div align="center"><sub></sub></div>
